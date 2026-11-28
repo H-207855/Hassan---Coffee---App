@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hassan Coffee App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF6;--ink:#2A1F1A;--muted:#6B5D54;--board:#1F3A5F;--board-ink:#F6F2E8;--accent:#F2D16B;--line:#E4DED2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15110F;--ink:#F3EDE4;--muted:#B5A89C;--board:#1B2F4D;--line:#2E2723}}
+:root[data-theme="dark"]{--bg:#15110F;--ink:#F3EDE4;--muted:#B5A89C;--board:#1B2F4D;--line:#2E2723}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,sans-serif;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.top{background:var(--board);color:var(--board-ink)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;color:inherit}
+.hero{display:grid;gap:36px;padding:16px 0 0;align-items:end}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800;letter-spacing:-.03em;max-width:11ch}
+.hero p{max-width:44ch;margin:16px 0 22px;opacity:.85}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.store{display:inline-block;padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--accent);color:#2A1F1A}
+.store.alt{background:transparent;color:var(--board-ink);border:1.5px solid var(--board-ink)}
+.phone{width:min(300px,100%);margin:0 auto;background:#FBFAF6;color:#2A1F1A;border-radius:34px 34px 0 0;padding:22px 20px 26px;border:7px solid #15110F;border-bottom:0}
+.phone h3{font-size:1.3rem;font-weight:800;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #cfc7b8;font-size:.95rem}
+.row small{display:block;color:#6B5D54}
+.qty{display:flex;align-items:center;gap:10px;font-weight:600}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid #2A1F1A;background:transparent;color:#2A1F1A;font:inherit;cursor:pointer;line-height:1}
+.tot{display:flex;justify-content:space-between;font-weight:600;margin:14px 0}
+.go{width:100%;font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px;background:#1F3A5F;color:#F6F2E8;cursor:pointer}
+section{padding:52px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-bottom:22px}
+.feat{display:grid;gap:26px}
+.feat div{border-left:4px solid var(--accent);padding-left:16px}
+.feat h3{font-size:1.25rem;font-weight:600;margin-bottom:4px}
+.feat p{margin:0;color:var(--muted);max-width:40ch}
+ol{margin:0;padding-left:22px;max-width:50ch}
+ol li{margin-bottom:10px}
+footer{padding:26px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr 1fr}.feat{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<nav><span class="logo">Hassan Coffee</span></nav>
+<header class="hero">
+<div>
+<h1>Order before you arrive.</h1>
+<p>Pick your coffee on your phone, pay in the app and collect it at the counter. No queue, no waiting.</p>
+<div class="stores" id="download">
+<a class="store" href="#download">Get it on Google Play</a>
+<a class="store alt" href="#download">Download on the App Store</a>
+</div>
+</div>
+<div class="phone" aria-label="App preview">
+<h3>Your order</h3>
+<div class="row"><span>Cappuccino<small>Rs 550</small></span><span class="qty"><button type="button" data-d="-1" data-i="0" aria-label="Less cappuccino">−</button><b id="q0">1</b><button type="button" data-d="1" data-i="0" aria-label="More cappuccino">+</button></span></div>
+<div class="row"><span>Butter croissant<small>Rs 450</small></span><span class="qty"><button type="button" data-d="-1" data-i="1" aria-label="Less croissant">−</button><b id="q1">1</b><button type="button" data-d="1" data-i="1" aria-label="More croissant">+</button></span></div>
+<div class="tot"><span>Total</span><span id="tot">Rs 1,000</span></div>
+<button class="go" id="go" type="button">Place order</button>
+</div>
+</header>
+</div></div>
+
+<div class="wrap">
+<section>
+<h2>Everything for your daily cup.</h2>
+<div class="feat">
+<div><h3>Skip the queue</h3><p>Order from your seat or on the way. Your coffee is ready when you walk in.</p></div>
+<div><h3>Earn points</h3><p>Every order adds points. Collect enough and your next coffee is free.</p></div>
+<div><h3>Offers for you</h3><p>Get a message when there is a new drink or a deal near you.</p></div>
+</div>
+</section>
+<section>
+<h2>How it works</h2>
+<ol>
+<li>Download the app and sign up with your phone number.</li>
+<li>Choose your drinks and pay online or at the counter.</li>
+<li>Collect your order when it is ready.</li>
+</ol>
+</section>
+<footer>© Hassan Coffee. All rights reserved.</footer>
+</div>
+<script>
+var P=[550,450],Q=[1,1];
+function fmt(n){return "Rs "+n.toLocaleString("en-US")}
+function upd(){for(var i=0;i<2;i++)document.getElementById("q"+i).textContent=Q[i];
+document.getElementById("tot").textContent=fmt(P[0]*Q[0]+P[1]*Q[1]);
+document.getElementById("go").textContent="Place order"}
+document.querySelectorAll(".qty button").forEach(function(b){b.addEventListener("click",function(){var i=+b.dataset.i;Q[i]=Math.max(0,Q[i]+ +b.dataset.d);upd()})});
+document.getElementById("go").addEventListener("click",function(){this.textContent="Order placed ✓"});
+</script>
+</body>
+</html>
